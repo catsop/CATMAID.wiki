@@ -1,4 +1,4 @@
-To easily create a test data set, you can use:
+To easily create a test data set, you can use the code below. You should be in the virtualenv and run it from withing `manage.py shell`.
 
 ```
 def create_testdata():                                                                      
