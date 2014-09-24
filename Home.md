@@ -5,10 +5,6 @@ A simple test setup can be used from within `django/projects/mysite/`. Being in 
 To e.g. test the segment guarantor one could do:
 
 ```
-import os                                                               
-                                                                        
-os.environ["DJANGO_SETTINGS_MODULE"] = "settings"                       
-                                                                        
 from djsopnet.views import create_project_config, _clear_djsopnet       
 from djsopnet.views import _setup_blocks                                
 from tests.testsopnet import SopnetTest, print_locations                
@@ -20,8 +16,7 @@ st = SopnetTest(project_id=2, raw_stack_id=3, membrane_stack_id=4,
         core_height=1, core_depth=1, loglevel=3)                        
 st.clear_database(clear_slices=False, clear_segments=True)              
 st.setup_sopnet(loglevel=3)                                             
-st.log("Starting blockwise Sopnet")                                     
-                                                                        
+st.log("Starting blockwise Sopnet")
 config = st.get_configuration()                                         
                                                                         
 # Test                                                                  
