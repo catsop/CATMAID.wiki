@@ -5,8 +5,6 @@ A simple test setup can be used from within `django/projects/mysite/`. Being in 
 To e.g. test the segment guarantor one could do:
 
 ```
-from djsopnet.views import create_project_config, _clear_djsopnet       
-from djsopnet.views import _setup_blocks                                
 from tests.testsopnet import SopnetTest, print_locations                
 import pysopnet as ps                                                   
                                                                         
