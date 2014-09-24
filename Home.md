@@ -35,7 +35,7 @@ If you don't want to provide all the IDs ans sizes for every test, you can also 
 Test data sets can also be created from within the virtualenv:
 
 ```
-from test.testsopnet import create_testdata
+from tests.testsopnet import create_testdata
 create_testdata()
 ```
 
