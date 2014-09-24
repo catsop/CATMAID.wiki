@@ -1,3 +1,40 @@
+## Testing
+
+A simple test setup can be used from within `django/projects/mysite/`. Being in a `virtualenv` and having install ipython (`pip install ipython`), it is straight forward to use `./manage.py shell` to communicate with the Catsop environment. In IPython you can edit files and run them after saving/closing with `%edit <filename>`.
+
+To e.g. test the segment guarantor one could do:
+
+```
+import os                                                               
+                                                                        
+os.environ["DJANGO_SETTINGS_MODULE"] = "settings"                       
+                                                                        
+from djsopnet.views import create_project_config, _clear_djsopnet       
+from djsopnet.views import _setup_blocks                                
+from tests.testsopnet import SopnetTest, print_locations                
+import pysopnet as ps                                                   
+                                                                        
+# Setup Sopnet environment                                              
+st = SopnetTest(project_id=2, raw_stack_id=3, membrane_stack_id=4,      
+        block_width=256, block_height=256, block_depth=10, core_width=1,
+        core_height=1, core_depth=1, loglevel=3)                        
+st.clear_database(clear_slices=False, clear_segments=True)              
+st.setup_sopnet(loglevel=3)                                             
+st.log("Starting blockwise Sopnet")                                     
+                                                                        
+config = st.get_configuration()                                         
+                                                                        
+# Test                                                                  
+request = ps.point3(0,0,0)                                              
+                                                                        
+segmentGuarantorParameters = ps.SegmentGuarantorParameters()            
+                                                                        
+sg = ps.SegmentGuarantor()                                              
+missing = sg.fill(request, segmentGuarantorParameters, config)          
+                                                                        
+print_locations(missing)                                                
+```
+
 To easily create a test data set, you can use the code below. You should be in the virtualenv and run it from withing `manage.py shell`.
 
 ```
