@@ -34,7 +34,7 @@ slg.fill(request, sliceGuarantorParameters, config )
 
 ```
 
-If you don't want to provide all the IDs ans sizes for every test, you can also use the following variables in `settings.py`: `SOPNET_PROJECT_ID`, `SOPNET_MEMBRANE_STACK_ID`, `SOPNET_RAW_STACK_ID`, `SOPNET_BLOCK_WIDTH`, `SOPNET_BLOCK_HEIGHT`, `SOPNET_BLOCK_DEPTH`, `SOPNET_CORE_WIDTH`, `SOPNET_CORE_HEIGHT`, `SOPNET_CORE_DEPTH`, `SOPNET_CATMAID_HOST`. The `SopnetTest` class will pick them up if you don't provide constructor arguments.
+If you don't want to provide all the IDs ans sizes for every test, you can also use the following variables in `settings.py`: `SOPNET_PROJECT_ID`, `SOPNET_MEMBRANE_STACK_ID`, `SOPNET_RAW_STACK_ID`, `SOPNET_BLOCK_WIDTH`, `SOPNET_BLOCK_HEIGHT`, `SOPNET_BLOCK_DEPTH`, `SOPNET_CORE_WIDTH`, `SOPNET_CORE_HEIGHT`, `SOPNET_CORE_DEPTH`, `SOPNET_CATMAID_HOST`, `SOPNET_COMPONENT_DIR`, `SOPNET_LOGLEVEL`. The `SopnetTest` class will pick them up if you don't provide constructor arguments.
 
 Test data sets can also be created from within the virtualenv:
 
